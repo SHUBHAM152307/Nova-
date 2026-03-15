@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA — Premium Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══ LOGIN PAGE ═══ -->
+<div id="loginPage" class="page active">
+  <div class="login-circles"><div class="lc lc1"></div><div class="lc lc2"></div><div class="lc lc3"></div></div>
+  <div class="login-card">
+    <div class="login-logo">NOVA</div>
+    <div class="login-tagline">Premium Shopping Experience</div>
+    <div class="login-tabs">
+      <button class="login-tab active" onclick="switchLoginTab('login',this)">Sign In</button>
+      <button class="login-tab" onclick="switchLoginTab('register',this)">Create Account</button>
+    </div>
+
+    <!-- SIGN IN -->
+    <div id="loginForm" class="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="form-input-wrap">
+          <span class="form-input-icon">✉</span>
+          <input class="form-input" id="loginEmail" type="email" placeholder="you@example.com" value="demo@nova.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="form-input-wrap">
+          <span class="form-input-icon">🔒</span>
+          <input class="form-input" id="loginPass" type="password" placeholder="••••••••" value="demo123">
+        </div>
+      </div>
+      <div class="forgot">Forgot password?</div>
+      <button class="btn-login" onclick="doLogin()">Sign In to NOVA →</button>
+      <div class="login-divider">or continue with</div>
+      <div class="social-btns">
+        <button class="social-btn" onclick="doLogin()">🌐 Google</button>
+        <button class="social-btn" onclick="doLogin()">🍎 Apple</button>
+      </div>
+      <div class="demo-hint">Demo: click <strong onclick="doLogin()">Sign In</strong> directly — pre-filled!</div>
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm" class="login-form" style="display:none">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First Name</label><div class="form-input-wrap"><span class="form-input-icon">👤</span><input class="form-input" type="text" placeholder="Arjun"></div></div>
+        <div class="form-group"><label class="form-label">Last Name</label><div class="form-input-wrap"><span class="form-input-icon">👤</span><input class="form-input" type="text" placeholder="Shah"></div></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email</label><div class="form-input-wrap"><span class="form-input-icon">✉</span><input class="form-input" type="email" placeholder="you@example.com"></div></div>
+      <div class="form-group"><label class="form-label">Password</label><div class="form-input-wrap"><span class="form-input-icon">🔒</span><input class="form-input" type="password" placeholder="Min 8 characters"></div></div>
+      <div class="form-group"><label class="form-label">Phone</label><div class="form-input-wrap"><span class="form-input-icon">📱</span><input class="form-input" type="tel" placeholder="+91 98765 43210"></div></div>
+      <button class="btn-login" onclick="doLogin()">Create Account →</button>
+      <div class="demo-hint" style="font-size:11px;margin-top:4px">By signing up you agree to our Terms & Privacy Policy</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ APP PAGE ═══ -->
+<div id="appPage" class="page">
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo" onclick="showSection('home')" style="cursor:pointer">NOVA</div>
+    <div class="nav-links">
+      <button class="nav-link active" onclick="showSection('home',this)">Home</button>
+      <button class="nav-link" onclick="showSection('shop',this)">Shop</button>
+      <button class="nav-link" onclick="showSection('orders',this)">Orders</button>
+    </div>
+    <div class="nav-right">
+      <button class="nav-icon" onclick="toggleCart()" title="Cart">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav-badge" id="cartBadge">0</span>
+      </button>
+      <div class="nav-avatar" id="navAvatar" onclick="showSection('profile')" title="Profile">A</div>
+      <button class="hamburger" onclick="toggleMNav()">☰</button>
+    </div>
+  </nav>
+  <div class="mobile-nav" id="mobileNav">
+    <button onclick="showSection('home');toggleMNav()">🏠 Home</button>
+    <button onclick="showSection('shop');toggleMNav()">🛒 Shop</button>
+    <button onclick="showSection('orders');toggleMNav()">📦 Orders</button>
+    <button onclick="showSection('profile');toggleMNav()">👤 Profile</button>
+    <button onclick="logout()" style="color:#ef4444">🚪 Logout</button>
+  </div>
+
+  <!-- HOME SECTION -->
+  <div class="section active" id="sec-home">
+    <div class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-tag"><span class="hero-dot"></span>New Arrivals 2025</div>
+          <h1 class="hero-h1">Shop the <em>Future</em> of Premium</h1>
+          <p class="hero-p">Curated collections of world-class products — technology, fashion, lifestyle, and more. Delivered to your doorstep.</p>
+          <div class="hero-actions">
+            <button class="btn-hero" onclick="showSection('shop')">Browse Collection</button>
+            <button class="btn-hero-out" onclick="showSection('orders')">Track Orders</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hs"><div class="hs-num">50K+</div><div class="hs-label">Customers</div></div>
+            <div class="hs"><div class="hs-num">4.9★</div><div class="hs-label">Rating</div></div>
+            <div class="hs"><div class="hs-num">1000+</div><div class="hs-label">Products</div></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <div class="hero-main-img">
+              <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=480&q=80" alt="Watch">
+            </div>
+            <div class="hero-float hf1">
+              <img src="https://images.unsplash.com/photo-1585386959984-a4155224a1ad?w=160&q=80" alt="Perfume">
+            </div>
+            <div class="hero-float hf2">
+              <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=160&q=80" alt="Shoes">
+            </div>
+            <div class="hero-chip hero-chip1">
+              <span class="hc-icon">🎁</span>
+              <div><div class="hc-text">Free Shipping</div><div class="hc-sub">On orders ₹999+</div></div>
+            </div>
+            <div class="hero-chip hero-chip2">
+              <span class="hc-icon">⭐</span>
+              <div><div class="hc-text">Top Rated</div><div class="hc-sub">4.9 / 5 Stars</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURED -->
+    <div style="padding:40px 32px 20px">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--blue2);font-weight:700;margin-bottom:4px">Featured</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:800;color:var(--navy)">Trending Products</div>
+        </div>
+        <button onclick="showSection('shop')" style="background:var(--blue5);border:1.5px solid var(--border2);color:var(--blue);border-radius:9px;padding:9px 18px;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s">View All →</button>
+      </div>
+      <div class="product-grid" id="featuredGrid"></div>
+    </div>
+
+    <!-- CATEGORIES STRIP -->
+    <div style="padding:20px 32px 60px">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:800;color:var(--navy);margin-bottom:16px">Shop by Category</div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <div onclick="showSection('shop');setChip('watches')" style="flex:1;min-width:120px;background:linear-gradient(135deg,#1e40af,#3b82f6);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:28px">⌚</span><div style="font-size:13px;font-weight:700;color:#fff">Watches</div><div style="font-size:11px;color:rgba(255,255,255,.6)">3 products</div>
+        </div>
+        <div onclick="showSection('shop');setChip('bags')" style="flex:1;min-width:120px;background:linear-gradient(135deg,#0f766e,#14b8a6);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:28px">👜</span><div style="font-size:13px;font-weight:700;color:#fff">Bags</div><div style="font-size:11px;color:rgba(255,255,255,.6)">3 products</div>
+        </div>
+        <div onclick="showSection('shop');setChip('tech')" style="flex:1;min-width:120px;background:linear-gradient(135deg,#6d28d9,#8b5cf6);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:28px">🎧</span><div style="font-size:13px;font-weight:700;color:#fff">Tech</div><div style="font-size:11px;color:rgba(255,255,255,.6)">3 products</div>
+        </div>
+        <div onclick="showSection('shop');setChip('skincare')" style="flex:1;min-width:120px;background:linear-gradient(135deg,#be185d,#ec4899);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:28px">✨</span><div style="font-size:13px;font-weight:700;color:#fff">Skincare</div><div style="font-size:11px;color:rgba(255,255,255,.6)">2 products</div>
+        </div>
+        <div onclick="showSection('shop');setChip('footwear')" style="flex:1;min-width:120px;background:linear-gradient(135deg,#b45309,#f59e0b);border-radius:16px;padding:20px;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:8px" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:28px">👟</span><div style="font-size:13px;font-weight:700;color:#fff">Footwear</div><div style="font-size:11px;color:rgba(255,255,255,.6)">2 products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHOP SECTION -->
+  <div class="section" id="sec-shop">
+    <div class="filter-bar-section">
+      <div class="filter-bar">
+        <div class="search-wrap">
+          <span class="si">🔍</span>
+          <input class="search-input" id="searchInput" type="text" placeholder="Search products..." oninput="filterProducts()">
+        </div>
+        <div class="chips" id="chips">
+          <div class="chip active" data-cat="all" onclick="setCategory(this)">All</div>
+          <div class="chip" data-cat="watches" onclick="setCategory(this)">⌚ Watches</div>
+          <div class="chip" data-cat="bags" onclick="setCategory(this)">👜 Bags</div>
+          <div class="chip" data-cat="tech" onclick="setCategory(this)">🎧 Tech</div>
+          <div class="chip" data-cat="skincare" onclick="setCategory(this)">✨ Skincare</div>
+          <div class="chip" data-cat="footwear" onclick="setCategory(this)">👟 Footwear</div>
+        </div>
+        <select class="sort-sel" id="sortSel" onchange="filterProducts()">
+          <option value="def">Featured</option>
+          <option value="pa">Price ↑</option>
+          <option value="pd">Price ↓</option>
+          <option value="rat">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <div class="results-row">Showing <span id="resCount">0</span> products</div>
+    <div class="shop-section">
+      <div class="product-grid" id="shopGrid"></div>
+    </div>
+  </div>
+
+  <!-- ORDERS SECTION -->
+  <div class="section" id="sec-orders">
+    <div class="orders-section">
+      <div class="page-title">My Orders</div>
+      <div class="page-sub">Track and manage all your purchases</div>
+      <div class="order-cards" id="orderCards">
+        <!-- Filled by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT SECTION -->
+  <div class="section" id="sec-checkout">
+    <div class="checkout-section">
+      <div class="page-title">Checkout</div>
+      <div class="page-sub">Complete your order securely</div>
+      <div class="checkout-grid">
+        <div>
+          <!-- DELIVERY -->
+          <div class="checkout-card" style="margin-bottom:20px">
+            <div class="cc-title"><span class="cc-icon">📍</span> Delivery Information</div>
+            <div class="fgrid">
+              <div class="fg"><label class="fl">First Name</label><input class="fi" type="text" placeholder="Arjun" id="fn"></div>
+              <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text" placeholder="Shah" id="ln"></div>
+              <div class="fg"><label class="fl">Email</label><input class="fi" type="email" placeholder="arjun@email.com" value="demo@nova.com"></div>
+              <div class="fg"><label class="fl">Phone</label><input class="fi" type="tel" placeholder="+91 98765 43210"></div>
+              <div class="fg full"><label class="fl">Address</label><input class="fi" type="text" placeholder="123 MG Road, Apartment 4B"></div>
+              <div class="fg"><label class="fl">City</label><input class="fi" type="text" placeholder="Mumbai"></div>
+              <div class="fg"><label class="fl">Pincode</label><input class="fi" type="text" placeholder="400001"></div>
+            </div>
+          </div>
+          <!-- PAYMENT -->
+          <div class="checkout-card">
+            <div class="cc-title"><span class="cc-icon">💳</span> Payment Method</div>
+            <div class="payment-opts">
+              <div class="pay-opt selected" onclick="selectPay(this,'card')">
+                <div class="pay-radio"></div>
+                <div><div class="pay-name">Credit / Debit Card</div><div class="pay-sub">Visa, Mastercard, RuPay</div></div>
+                <span class="pay-icon">💳</span>
+              </div>
+              <div class="pay-opt" onclick="selectPay(this,'upi')">
+                <div class="pay-radio"></div>
+                <div><div class="pay-name">UPI</div><div class="pay-sub">GPay, PhonePe, Paytm</div></div>
+                <span class="pay-icon">📱</span>
+              </div>
+              <div class="pay-opt" onclick="selectPay(this,'cod')">
+                <div class="pay-radio"></div>
+                <div><div class="pay-name">Cash on Delivery</div><div class="pay-sub">Pay when delivered</div></div>
+                <span class="pay-icon">💵</span>
+              </div>
+            </div>
+            <div class="card-fields show" id="cardFields">
+              <div class="fg"><label class="fl">Card Number</label><input class="fi" type="text" placeholder="4242  4242  4242  4242" maxlength="19" oninput="fmtCard(this)"></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+                <div class="fg"><label class="fl">Expiry</label><input class="fi" type="text" placeholder="MM / YY" maxlength="7" oninput="fmtExp(this)"></div>
+                <div class="fg"><label class="fl">CVV</label><input class="fi" type="password" placeholder="•••" maxlength="3"></div>
+              </div>
+              <div class="fg"><label class="fl">Name on Card</label><input class="fi" type="text" placeholder="ARJUN SHAH"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ORDER SIDE -->
+        <div class="order-side">
+          <div class="checkout-card">
+            <div class="cc-title"><span class="cc-icon">🛒</span> Order Summary</div>
+            <div class="order-items-list" id="checkoutItems"></div>
+          </div>
+          <div class="checkout-card">
+            <div class="cc-title"><span class="cc-icon">🎟</span> Promo Code</div>
+            <div class="promo-row">
+              <input class="promo-input" id="promoInput" type="text" placeholder="Enter code (try NOVA20)">
+              <button class="promo-btn" onclick="applyPromo()">Apply</button>
+            </div>
+            <div id="promoMsg" style="font-size:12px;margin-top:8px;color:var(--green);display:none">✓ 20% discount applied!</div>
+          </div>
+          <div class="checkout-card">
+            <div class="cc-title"><span class="cc-icon">🧾</span> Bill Summary</div>
+            <div class="bill-rows">
+              <div class="br"><span>Subtotal</span><span id="billSub">₹0</span></div>
+              <div class="br disc" id="billDiscRow" style="display:none"><span>Promo (NOVA20)</span><span id="billDisc">-₹0</span></div>
+              <div class="br"><span>Shipping</span><span style="color:var(--green)">FREE</span></div>
+              <div class="br"><span>GST (18%)</span><span id="billGst">₹0</span></div>
+              <div class="br ttl"><span>Total</span><span class="bv" id="billTotal">₹0</span></div>
+            </div>
+            <button class="place-btn" style="margin-top:20px" onclick="placeOrder()">🎉 Place Order</button>
+            <div class="trust-badges">
+              <div class="tb"><span class="tb-icon">🔒</span>Secure</div>
+              <div class="tb"><span class="tb-icon">↩️</span>Easy Returns</div>
+              <div class="tb"><span class="tb-icon">🚚</span>Fast Delivery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE SECTION -->
+  <div class="section" id="sec-profile">
+    <div class="profile-section">
+      <div class="profile-header">
+        <div class="ph-bg"></div>
+        <div class="profile-avatar-big" id="profileAvatarBig">A<span class="profile-badge">✓</span></div>
+        <div class="ph-info">
+          <div class="ph-name" id="profileName">Arjun Shah</div>
+          <div class="ph-email" id="profileEmail">demo@nova.com</div>
+          <div class="ph-tag">⭐ Premium Member</div>
+        </div>
+        <div class="profile-stats">
+          <div class="ps"><div class="ps-num" id="psOrders">3</div><div class="ps-label">Orders</div></div>
+          <div class="ps"><div class="ps-num" id="psSpent">₹0</div><div class="ps-label">Spent</div></div>
+          <div class="ps"><div class="ps-num" id="psWish">0</div><div class="ps-label">Wishlist</div></div>
+        </div>
+      </div>
+
+      <div class="profile-tabs">
+        <button class="ptab active" onclick="switchPTab('info',this)">Personal Info</button>
+        <button class="ptab" onclick="switchPTab('address',this)">Addresses</button>
+        <button class="ptab" onclick="switchPTab('notif',this)">Notifications</button>
+        <button class="ptab" onclick="switchPTab('security',this)">Security</button>
+      </div>
+
+      <div class="ptab-content active" id="ptab-info">
+        <div class="profile-card">
+          <div class="pc-title">Personal Details <button class="edit-btn">Edit</button></div>
+          <div class="info-grid">
+            <div class="ig"><div class="ig-label">First Name</div><div class="ig-val" id="piFirst">Arjun</div></div>
+            <div class="ig"><div class="ig-label">Last Name</div><div class="ig-val" id="piLast">Shah</div></div>
+            <div class="ig"><div class="ig-label">Email</div><div class="ig-val">demo@nova.com</div></div>
+            <div class="ig"><div class="ig-label">Phone</div><div class="ig-val">+91 98765 43210</div></div>
+            <div class="ig"><div class="ig-label">Date of Birth</div><div class="ig-val">15 Aug 1995</div></div>
+            <div class="ig"><div class="ig-label">Member Since</div><div class="ig-val">Jan 2024</div></div>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="pc-title">Loyalty Points</div>
+          <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+            <div style="text-align:center;background:var(--blue5);border:1.5px solid var(--border2);border-radius:12px;padding:16px 24px">
+              <div style="font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:800;color:var(--blue)" id="loyaltyPts">1,250</div>
+              <div style="font-size:11px;color:var(--muted2);margin-top:2px">Available Points</div>
+            </div>
+            <div style="flex:1;min-width:200px">
+              <div style="font-size:13px;color:var(--navy);font-weight:600;margin-bottom:8px">Gold Tier — 750 pts to Platinum</div>
+              <div style="height:8px;background:var(--border);border-radius:4px"><div style="height:100%;width:62%;background:linear-gradient(90deg,var(--blue),var(--blue3));border-radius:4px"></div></div>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted2);margin-top:5px"><span>1250 pts</span><span>2000 pts</span></div>
+            </div>
+          </div>
+        </div>
+        <button onclick="logout()" style="background:#fff;border:1.5px solid rgba(239,68,68,.3);color:var(--red);padding:12px 24px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s" onmouseover="this.style.background='rgba(239,68,68,.06)'" onmouseout="this.style.background='#fff'">🚪 Sign Out</button>
+      </div>
+
+      <div class="ptab-content" id="ptab-address">
+        <div class="profile-card">
+          <div class="pc-title">Saved Addresses <button class="edit-btn">+ Add New</button></div>
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="border:1.5px solid var(--border2);border-radius:12px;padding:16px;background:var(--blue5)">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span style="font-size:11px;font-weight:700;color:var(--blue);background:rgba(26,86,219,.1);padding:3px 10px;border-radius:100px;letter-spacing:.5px">DEFAULT</span>
+                <button class="edit-btn">Edit</button>
+              </div>
+              <div style="font-size:14px;font-weight:600;color:var(--navy)">Home</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6">123 MG Road, Apartment 4B<br>Mumbai, Maharashtra — 400001</div>
+            </div>
+            <div style="border:1.5px solid var(--border);border-radius:12px;padding:16px">
+              <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                <span style="font-size:11px;font-weight:700;color:var(--muted2)">OFFICE</span>
+                <button class="edit-btn">Edit</button>
+              </div>
+              <div style="font-size:14px;font-weight:600;color:var(--navy)">Work</div>
+              <div style="font-size:13px;color:var(--muted);margin-top:4px;line-height:1.6">BKC, Bandra East<br>Mumbai, Maharashtra — 400051</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ptab-content" id="ptab-notif">
+        <div class="profile-card">
+          <div class="pc-title">Notification Preferences</div>
+          <div class="notif-list">
+            <div class="notif-item"><div class="ni-info"><div class="ni-title">Order Updates</div><div class="ni-desc">Get notified about your order status</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-item"><div class="ni-info"><div class="ni-title">Promotions & Deals</div><div class="ni-desc">Sales, discounts and special offers</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-item"><div class="ni-info"><div class="ni-title">New Arrivals</div><div class="ni-desc">Be first to know about new products</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-item"><div class="ni-info"><div class="ni-title">Price Drops</div><div class="ni-desc">When wishlist items go on sale</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+            <div class="notif-item"><div class="ni-info"><div class="ni-title">SMS Alerts</div><div class="ni-desc">Critical updates via text message</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ptab-content" id="ptab-security">
+        <div class="profile-card">
+          <div class="pc-title">Security Settings</div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="fg"><label class="fl">Current Password</label><input class="fi" type="password" placeholder="••••••••"></div>
+            <div class="fg"><label class="fl">New Password</label><input class="fi" type="password" placeholder="Min 8 characters"></div>
+            <div class="fg"><label class="fl">Confirm Password</label><input class="fi" type="password" placeholder="Repeat new password"></div>
+            <button style="background:linear-gradient(135deg,var(--blue),var(--blue2));color:#fff;border:none;cursor:pointer;padding:12px 24px;border-radius:10px;font-size:13px;font-weight:700;box-shadow:var(--shadow2);width:fit-content">Update Password</button>
+          </div>
+        </div>
+        <div class="profile-card">
+          <div class="pc-title">Two-Factor Authentication</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <div><div style="font-size:13px;font-weight:500;color:var(--navy)">Protect your account with 2FA</div><div style="font-size:12px;color:var(--muted);margin-top:3px">Add an extra layer of security to your account</div></div>
+            <div class="toggle" onclick="this.classList.toggle('on')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end appPage -->
+
+<!-- PRODUCT QUICK VIEW MODAL -->
+<div class="modal-ov" id="productModal">
+  <div class="modal-box">
+    <div class="modal-inner">
+      <div class="modal-img" id="modalImg">
+        <img id="modalImgSrc" src="" alt="">
+        <button class="modal-close-btn" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-content">
+        <div class="modal-cat" id="modalCat"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-desc" id="modalDesc"></div>
+        <div class="modal-rating"><span class="modal-stars">★★★★★</span><span class="modal-rc" id="modalRating"></span></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-old" id="modalOld"></span>
+          <span class="modal-save" id="modalSave" style="display:none"></span>
+        </div>
+        <div class="qty-row">
+          <span class="qty-label">Qty</span>
+          <div class="qty-ctrl">
+            <button class="qb" onclick="changeModalQty(-1)">−</button>
+            <span class="qval" id="modalQty">1</span>
+            <button class="qb" onclick="changeModalQty(1)">+</button>
+          </div>
+        </div>
+        <button class="modal-add-btn" onclick="addFromModal()">Add to Cart 🛒</button>
+        <div class="modal-features">
+          <div class="mf-item"><span class="mf-icon">🚚</span>Free delivery on orders above ₹999</div>
+          <div class="mf-item"><span class="mf-icon">↩️</span>30-day hassle-free returns</div>
+          <div class="mf-item"><span class="mf-icon">🔒</span>100% authentic products</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CART SIDEBAR -->
+<div class="cart-ov" id="cartOv" onclick="toggleCart()"></div>
+<div class="cart-side" id="cartSide">
+  <div class="cart-head">
+    <div class="cart-head-title">My Cart <span id="cartCount">(0)</span></div>
+    <button class="cart-x" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items-list" id="cartList">
+    <div class="cart-empty-state"><div class="ces-icon">🛍️</div><div class="ces-text">Your cart is empty</div><div class="ces-sub">Add items to get started</div></div>
+  </div>
+  <div id="cartFoot" style="display:none">
+    <div class="cart-foot">
+      <div class="csummary">
+        <div class="crow"><span>Subtotal</span><span id="cSub">₹0</span></div>
+        <div class="crow"><span>Shipping</span><span style="color:var(--green)">FREE</span></div>
+        <div class="crow"><span>GST (18%)</span><span id="cGst">₹0</span></div>
+        <div class="crow total"><span>Total</span><span class="cv" id="cTotal">₹0</span></div>
+      </div>
+      <button class="checkout-btn" onclick="goCheckout()">Proceed to Checkout →</button>
+      <div class="secure">🔒 SSL Encrypted · Secure Checkout</div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="success-ov" id="sucOv">
+  <div class="suc-confetti" id="sucConf"></div>
+  <div class="suc-ring"><div class="suc-check">✓</div></div>
+  <h1 class="suc-title">Order Placed! 🎉</h1>
+  <p class="suc-p">Your items are being packed carefully and will be delivered within 3–5 business days.</p>
+  <div class="suc-num"><div class="sn-l">Order Number</div><div class="sn-v" id="sucNum">#NOVA-000000</div></div>
+  <button class="suc-btn" onclick="afterOrder()">Continue Shopping →</button>
+</div>
+
+<!-- TOAST WRAP -->
+<div class="toast-container" id="toasts"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
